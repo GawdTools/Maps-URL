@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Maps Navigation Link Generator</title>
+</head>
+
+<body>
+
+  <!-- Always use the 'name' attribute on inputs to easily extract their data -->
+  <form id="formInput">
+
+    <div class="address">
+      <label for="origin">Start:</label>
+      <input type="text" id="origin" name="origin">
+    </div>
+
+    <div class="address">
+      <label for="dest">Destination:</label>
+      <input type="text" id="dest" name="dest" required>
+    </div>
+
+
+    <input type="hidden" id="destinations" name="destinations" value="0">
+
+    <div class="group" id="group-destination">
+
+      <div class="address">
+        <label for="destination-0">Destination:</label>
+        <input type="text" id="destination-0" name="destination-0">
+      </div>
+  
+      <div class="address">
+        <label for="destination-1">Destination:</label>
+        <input type="text" id="destination-1" name="destination-1">
+      </div>
+
+    </div>
+
+    <button type="submit">Add Destination</button>
+
+    <button type="submit">Generate Link</button>
+
+  </form>
+  
+  <!-- Error/Success Message Display Container -->
+  <div id="formOutput">
+
+    <h2>Maps Link</h2>
+    <pre id="maps-url"></pre>
+
+    <table>
+      <tr>
+        <td>Travel Mode</td>
+        <td><span id="maps-mode"><i>Driving</i></span></td>
+      </tr>
+      <tr>
+        <td>Start Address</td>
+        <td><span id="maps-start"><i>Current Location</i></span></td>
+      </tr>
+        <tr>
+        <td>Destination</td>
+        <td>
+          <ul id="maps-dest">
+            <li id="maps-dest-0"></li>
+            <li id="maps-dest-0"></li>
+          </ul>
+        </td>
+      </tr>
+
+    </table>
+
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
